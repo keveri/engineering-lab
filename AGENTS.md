@@ -50,3 +50,16 @@ The coding agent can choose routine implementation details and derive its own pl
 - Execution labels are `manual` for independent work, `assisted` for interactive coding and `autonomous` for delegated implementation.
 - A successful review alone never changes status. Require explicit owner approval before marking an issue `ready`.
 - Only `ready` plus `autonomous` permits autonomous implementation. Never infer that approval from a request to edit a specification.
+
+## Autonomous execution
+
+1. Re-read the issue and comments. Start only if the issue is open, the owner has approved implementation and both `ready` and `autonomous` are present. Skip without changes if approval is unclear or a conflicting label such as `draft`, `in-progress`, `manual` or `assisted` is present.
+2. Check for a linked PR, an active claim and an existing branch. Use one stable branch per issue, `codex/<number>-<slug>`. Use the assigned slug or choose it once from the original title. Check the issue-number prefix even if the title changes. Stop on any duplicate.
+3. Replace only `ready` with `in-progress`. Fetch the issue again and verify it remains open, the new label is present, `ready` is absent and every other label is unchanged. Stop if the claim is uncertain or another worker has claimed the issue.
+4. Create the branch from `main`. On collision, stop without reusing or overwriting the branch. Implement only the approved scope, run the issue's verification steps and inspect the diff against `main`.
+5. Open one draft PR against `main` with `Closes #<number>` and the verification results. Verify the link and draft status. Leave the PR unmerged for human review.
+
+## Blockers and revisions
+
+- If blocked, preserve the branch, commits and any draft PR. Record the blocker and the next question on the issue or linked PR. Keep a claimed issue `in-progress` and do not restore `ready`. Stop automatic retries until a human explicitly authorizes resumption.
+- On explicit owner feedback, verify the linked PR and its head branch. Apply the requested revision on that same branch, rerun the relevant checks and inspect the updated diff. Update any stale PR description or verification results, retain the issue link and leave the PR unmerged. If the branch or scope is unclear, follow the blocker procedure.
