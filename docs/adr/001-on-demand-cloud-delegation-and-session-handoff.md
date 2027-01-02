@@ -21,6 +21,12 @@ Start with explicit, on-demand delegation to a cloud agent and one coordinator (
 5. The coordinator selects the execution method using the approved specification and its verification requirements. Prefer the GitHub connector when it can complete and verify the change, such as a Markdown change with a content and diff check. Use a configured execution environment when the work requires builds, executable tests, dependencies or other checks unavailable through the connector. If required verification cannot be performed, report the blocker rather than treating an inspection as a passing test. Delegation from Dot to a separate Codex Cloud worker remains to be verified; do not make the initial workflow depend on it.
 6. Implement only the approved scope and verify the result. Open one draft PR against `main` with `Closes #<number>` and the verification results. The owner reviews the PR and decides whether to approve and merge; the agent never merges. For explicit owner feedback, revise the same PR branch and reverify. If blocked, preserve the claim, branch and any PR, record the blocker and next question, and wait for explicit authorisation to resume.
 
+### Event-driven revisions
+
+Keep initial dispatch on demand. Once a PR exists, a repository-wide ChatGPT Work automation listens for GitHub comments and reviews so the owner can request revisions directly in GitHub without polling or a second dispatch through Dot. The event prompts a check. Only an explicit owner request within the approved issue scope authorises a change. Ignore duplicate or superseded feedback and leave merging to the owner.
+
+On PR #7, an [owner comment](https://github.com/keveri/engineering-lab/pull/7#issuecomment-8306915772) triggered the [status revision](https://github.com/keveri/engineering-lab/commit/1ab5df2b038405ca0441d14e6a6f4e5ebc0fff62) on the existing branch. This verified the conversation-comment path. Inline comments and submitted reviews remain untested.
+
 ## Alternatives and trade-offs
 
 | Alternative | Reason deferred |
