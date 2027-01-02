@@ -1,5 +1,9 @@
 # Engineering roadmap
 
+## Local execution
+
+Every project must run and pass its checks on a Linux laptop without an AWS account or any billable service. Prefer Docker Compose for local dependencies. For AI features, use local models or deterministic fakes where appropriate.
+
 ## Next experiment · Retryable event processing
 
 Use one small backend project to test [on-demand delegation](docs/adr/001-on-demand-cloud-delegation-and-session-handoff.md) with executable checks. Keep implementation issues in the project repository. Link a PR, test result or design note for each completed outcome.
