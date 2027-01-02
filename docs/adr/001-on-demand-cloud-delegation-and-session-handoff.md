@@ -1,6 +1,6 @@
 # ADR-001: On-demand cloud delegation and session handoff
 
-- **Status:** Proposed for human review; initial trial
+- **Status:** Accepted
 - **Date:** 2027-01-02
 - **Related:** [Issue #6](https://github.com/keveri/engineering-lab/issues/6), [AGENTS.md](../../AGENTS.md), [PR #5](https://github.com/keveri/engineering-lab/pull/5)
 
