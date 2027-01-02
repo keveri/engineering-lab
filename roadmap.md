@@ -1,26 +1,46 @@
 # Engineering roadmap
 
-Work through the outcomes in priority order. Link a pull request, test result or design note when marking an outcome complete. Track implementation tasks in the repository that owns the code.
+## Local execution
 
-## 1. Agentic engineering
+Every project must run and pass its checks on a Linux laptop without an AWS account or any billable service. Prefer Docker Compose for local dependencies. For AI features, use local models or deterministic fakes where appropriate.
+
+## Next experiment · Retryable event processing
+
+Use one small backend project to test [on-demand delegation](docs/adr/001-on-demand-cloud-delegation-and-session-handoff.md) with executable checks. Keep implementation issues in the project repository. Link a PR, test result or design note for each completed outcome.
+
+1. **Manual design.** Pick one observable side effect. Define what a duplicate means and predict what happens if the worker crashes after the effect succeeds but before acknowledgement. Record the guarantee and its limits.
+2. **Assisted specification.** Resume the draft by voice in a fresh session. Save one decision and verify that the issue body retains earlier decisions, open questions and labels.
+3. **Autonomous scaffolding.** Delegate only the test harness and a happy-path smoke test. After explicit owner approval and `ready` + `autonomous`, invoke `Work on ready tasks`. Verify one linked draft PR with actual test output. If tests cannot run, record the blocker.
+4. **Manual implementation.** Reproduce the crash, redeliver the event and inspect the effect count. Implement recovery and keep the failing scenario as a regression test. Explain which assumption would break the guarantee.
+
+Move on when the recovery test demonstrates the stated guarantee and the PR records what the agent verified. Treat any dispatch blocker separately so hands-on work can continue.
+
+## Agentic engineering
+
+### Demonstrated
 
 - [x] [Capture and refine a draft issue across text sessions](https://github.com/keveri/engineering-lab/issues/1) while preserving earlier decisions.
-- [ ] Resume a draft by voice in a fresh session, save one decision and verify the updated body and labels on GitHub.
-- [ ] Use GitHub Actions to turn a small, approved `ready` + `autonomous` issue into a tested pull request for human review.
-- [ ] Verify that drafts, manual tasks and assisted tasks never trigger autonomous work. Check that repeated events do not produce duplicate pull requests.
-- [ ] Review a failed run and add a regression check for the failure.
+- [x] Complete a connector-only documentation change through a scheduled run and open a [draft PR](https://github.com/keveri/engineering-lab/pull/5).
+- [x] Revise the existing branch after an [owner conversation comment](https://github.com/keveri/engineering-lab/pull/7#issuecomment-8306915772) and document the [revision workflow](https://github.com/keveri/engineering-lab/pull/9).
 
-## 2. Software engineering and system design
+### Check during normal use
 
-- [ ] Design a retryable workflow and demonstrate how it handles duplicate delivery and partial failure.
+- [ ] Verify the existing subscription against the [merged prompt](docs/automation.md). A merge does not update the live task.
+- [ ] Verify draft, manual and assisted issues are skipped and repeat dispatch creates no duplicate PR.
+- [ ] Check inline comments and submitted reviews separately. Verify unrelated, duplicate or superseded feedback causes no extra change.
+- [ ] Capture the first failed agent run and add a regression check.
+- [ ] Revisit ADR-001 after two weeks or sooner if work is lost or duplicated. Direct delegation to a separate Codex Cloud worker remains unverified.
+
+## Software engineering and system design
+
 - [ ] Reproduce a performance bottleneck under load, diagnose it with telemetry and compare measurements before and after the fix.
 
-## 3. Production AI
+## Production AI
 
 - [ ] Build a repeatable evaluation with representative examples and known failure cases.
 - [ ] Compare two implementations on quality, latency and cost. Use a trace to explain a failure.
 
-## 4. Technical problem solving
+## Technical problem solving
 
 - [ ] Complete a timed AI-assisted coding challenge and explain how the solution was verified.
 - [ ] Defend a system design and adapt it when a constraint changes.
